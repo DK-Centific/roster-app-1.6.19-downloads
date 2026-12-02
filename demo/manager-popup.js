@@ -41,15 +41,7 @@ function normalizeClientAliasName(clientCode) {
   const raw = String(clientCode || "").trim();
   if (!raw) return "";
   const compact = raw.replace(/\s+/g, "").toLowerCase();
-  const aliases = {
-    figureai: "FigureAI",
-    issac: "Isaac",
-    isaac: "Isaac",
-    openai: "OpenAI - Oslo",
-    oslo: "OpenAI - Oslo",
-    "openai-oslo": "OpenAI - Oslo",
-    openaioslo: "OpenAI - Oslo",
-  };
+  const aliases = {}; // demo build: no client aliases
   if (aliases[compact]) return aliases[compact];
   return raw;
 }
@@ -163,19 +155,9 @@ function scopedTotalCapacityHours({
     if (cap <= 0) return 0;
     return Math.round(((Number(hours) || 0) / cap) * 100);
   }
-  const FALLBACK_BUCKETS = ["Benjamin", "Isaac", "Augmodo"];
+  const FALLBACK_BUCKETS = ["Sesame", "Twilight", "Atlas"]; // demo build
   /** Brand marks for By Project tiles (Internal Client Code → asset). */
-  const CLIENT_LOGO_MAP = {
-    Augmodo: "assets/client-logos/augmodo.png",
-    Verdi: "assets/client-logos/verdi.png",
-    Ocean: "assets/client-logos/ocean.png",
-    Isaac: "assets/client-logos/isaac.png",
-    FigureAI: "assets/client-logos/figureai.png",
-    Benjamin: "assets/client-logos/benjamin.png",
-    "OpenAI - Oslo": "assets/client-logos/openai-oslo.png",
-    OpenAI: "assets/client-logos/openai-oslo.png",
-    Oslo: "assets/client-logos/openai-oslo.png",
-  };
+  const CLIENT_LOGO_MAP = {}; // demo build: no client logos
   function clientLogoUrl(name) {
     const key = String(name || "")
       .trim()

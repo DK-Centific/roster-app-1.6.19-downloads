@@ -1,5 +1,5 @@
 /**
- * Demo mode only: a short "Wrap" intro (four cards, about twelve seconds) that
+ * Demo mode only: a short "Wrap" intro (four cards, about ten seconds) that
  * plays over the Manager dashboard and then hands off to it. Numbers come from
  * the same sample data the dashboard shows (demo-mode.js). Click, Space or →
  * to advance, Esc or Skip to go straight to the dashboard.
@@ -44,7 +44,7 @@
 
   /* ---------- Cards ---------- */
   const cards = [
-    { kicker: "How the team uses it", big: "A few clicks<br>each <em>week.</em>", small: "Each person picks their name, sees their projects already filled in, adjusts the hours and saves. That's it.", img: "demo-weekly-entry.png", alt: "The Roster App weekly estimation screen: four projects with work-week hours adding up to 40" },
+    { kicker: `Roster App · ${quarter}`, big: "Your team's time,<br><em>wrapped.</em>", small: "Everything leadership needs, in one weekly view." },
     { kicker: "Hours logged this quarter", count: total, big: "", small: `${fmt(internal)} of them on internal work, across ${weeks.length} weeks.` },
     { kicker: "One team, three countries", big: Object.entries(regions).map(([r, n]) => `<span class="w-pill"><b>${n}</b> ${r}</span>`).join(""), small: `${submitted} of ${thisWeek.length} people have already logged this week.` },
     { kicker: "Where the time went", big: top.map(([n, h], i) => `<span class="w-rank"><i>${i + 1}</i>${n}<small>${fmt(h)} h</small></span>`).join(""), small: "Opening this week's dashboard…" },
@@ -90,7 +90,7 @@
   .w-root.is-leaving{opacity:0;transition:opacity 420ms ease}
   @media (prefers-reduced-motion: reduce){.w-card,.w-card.is-off{transition:opacity 200ms linear;transform:none}.w-shot{transition:none;transform:none}}`;
 
-  const DUR = [4200, 2600, 2600, 2600];
+  const DUR = [2300, 2600, 2600, 2600];
 
   function run() {
     const style = doc.createElement("style");

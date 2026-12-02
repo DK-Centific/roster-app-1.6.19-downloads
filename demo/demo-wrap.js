@@ -1,5 +1,5 @@
 /**
- * Demo mode only: a short "Wrap" intro (four cards, about ten seconds) that
+ * Demo mode only: a short "Wrap" intro (five cards, about fourteen seconds) that
  * plays over the Manager dashboard and then hands off to it. Numbers come from
  * the same sample data the dashboard shows (demo-mode.js). Click, Space or →
  * to advance, Esc or Skip to go straight to the dashboard.
@@ -45,6 +45,7 @@
   /* ---------- Cards ---------- */
   const cards = [
     { kicker: `Roster App · ${quarter}`, big: "Your team's time,<br><em>wrapped.</em>", small: "Everything leadership needs, in one weekly view." },
+    { kicker: "How the team uses it", big: "A few clicks<br>each <em>week.</em>", small: "Each person picks their name, sees their projects already filled in, adjusts the hours and saves. That's it.", img: "demo-weekly-entry.png", alt: "The Roster App weekly estimation screen: four projects with work-week hours adding up to 40" },
     { kicker: "Hours logged this quarter", count: total, big: "", small: `${fmt(internal)} of them on internal work, across ${weeks.length} weeks.` },
     { kicker: "One team, three countries", big: Object.entries(regions).map(([r, n]) => `<span class="w-pill"><b>${n}</b> ${r}</span>`).join(""), small: `${submitted} of ${thisWeek.length} people have already logged this week.` },
     { kicker: "Where the time went", big: top.map(([n, h], i) => `<span class="w-rank"><i>${i + 1}</i>${n}<small>${fmt(h)} h</small></span>`).join(""), small: "Opening this week's dashboard…" },
@@ -61,6 +62,14 @@
     transition:opacity 360ms cubic-bezier(.23,1,.32,1),transform 520ms cubic-bezier(.23,1,.32,1)}
   .w-card.is-on{opacity:1;transform:none}
   .w-card.is-off{opacity:0;transform:translateY(-14px) scale(1.01);transition-duration:240ms}
+  .w-text{display:grid;gap:22px;justify-items:start}
+  .w-card.has-shot{grid-template-columns:minmax(0,1fr) minmax(0,auto);align-content:center;align-items:center;column-gap:clamp(32px,5vw,96px)}
+  .w-shot{width:min(46vw,560px);max-height:72vh;object-fit:contain;border-radius:18px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -30px rgba(0,0,0,.8);transform:translateY(16px);opacity:0;
+    transition:transform 700ms cubic-bezier(.23,1,.32,1) 120ms,opacity 400ms ease 120ms}
+  .w-card.is-on .w-shot{transform:none;opacity:1}
+  .w-card.has-shot .w-big{display:block;font-size:clamp(40px,5vw,88px)}
+  @media (max-width:900px){.w-card.has-shot{grid-template-columns:1fr}.w-shot{width:min(86vw,520px);max-height:46vh}}
   .w-kicker{font-size:clamp(14px,1.2vw,18px);letter-spacing:.16em;text-transform:uppercase;color:#E6C35C;font-weight:700}
   .w-big{font-size:clamp(44px,6.4vw,104px);font-weight:700;letter-spacing:-.035em;line-height:1.02;display:flex;flex-wrap:wrap;gap:14px 18px;max-width:18ch}
   .w-big em{font-style:normal;color:#E6C35C}
@@ -80,9 +89,9 @@
   .w-skip:hover{color:#fff;background:rgba(255,255,255,.12)}
   .w-skip:focus-visible{outline:2px solid #E6C35C;outline-offset:2px}
   .w-root.is-leaving{opacity:0;transition:opacity 420ms ease}
-  @media (prefers-reduced-motion: reduce){.w-card,.w-card.is-off{transition:opacity 200ms linear;transform:none}}`;
+  @media (prefers-reduced-motion: reduce){.w-card,.w-card.is-off{transition:opacity 200ms linear;transform:none}.w-shot{transition:none;transform:none}}`;
 
-  const DUR = [2300, 2600, 2600, 2600];
+  const DUR = [2300, 4200, 2600, 2600, 2600];
 
   function run() {
     const style = doc.createElement("style");
@@ -95,10 +104,12 @@
     root.setAttribute("aria-label", "Roster App wrap");
     root.innerHTML =
       `<div class="w-bar">${cards.map(() => "<span><i></i></span>").join("")}</div>` +
-      cards.map((c) => `<section class="w-card" aria-hidden="true">
+      cards.map((c) => `<section class="w-card${c.img ? " has-shot" : ""}" aria-hidden="true">
+        <div class="w-text">
         <div class="w-kicker">${c.kicker}</div>
         <div class="w-big">${c.count != null ? '<span class="w-count">0</span>' : c.big}</div>
-        <div class="w-small">${c.small}</div></section>`).join("") +
+        <div class="w-small">${c.small}</div></div>
+        ${c.img ? `<img class="w-shot" src="${c.img}" alt="${c.alt || ""}" />` : ""}</section>`).join("") +
       `<button type="button" class="w-skip">Skip to dashboard →</button>`;
     doc.body.appendChild(root);
 

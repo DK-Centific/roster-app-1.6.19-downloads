@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Roster Manager</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/inter-400.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("fonts/inter-600.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/inter-700.woff2") format("woff2");
+      }
+    </style>
+    <link rel="stylesheet" href="manager-popup.css" />
+  </head>
+  <body data-surface="manager-app" data-view="manager-b">
+    <main class="manager-app-shell">
+      <section id="manager-c-view" class="view manager-view screen" aria-label="Needs attention" hidden>
+        <div class="loader-overlay" id="c-loader" aria-live="polite" aria-busy="true" hidden>
+          <div class="loader-card">
+            <div class="loader-spin" aria-hidden="true"></div>
+            <div class="loader-label">Loading…</div>
+          </div>
+        </div>
+        <header class="app-header">
+          <div class="brand">
+            <img class="brand-logo" src="assets/centific-logo.png" alt="Centific" width="28" height="28" />
+            <h1>Roster Manager</h1>
+          </div>
+          <div class="week-nav">
+            <button type="button" class="chev-btn" id="c-prev" aria-label="Previous">‹</button>
+            <div class="label" id="c-date-label">—</div>
+            <button type="button" class="chev-btn" id="c-next" aria-label="Next">›</button>
+          </div>
+          <div class="c-header-actions">
+            <button type="button" class="btn ghost" id="c-back-nudge" aria-label="Back to home">← Back</button>
+            <button type="button" class="btn ghost" id="c-view-browser">View in browser</button>
+            <button type="button" class="btn ghost" id="c-open-sheet">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3H3v10h10V10M9 3h4v4M7 9l6-6"/></svg>
+              Open sheet
+            </button>
+            <button type="button" class="btn primary" id="c-export">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 12h10"/></svg>
+              Export Excel
+            </button>
+          </div>
+        </header>
+
+        <div class="c-wrap">
+          <div class="status-bar" id="c-status" aria-live="polite" style="padding-left:0;padding-right:0"></div>
+
+          <div class="c-hero">
+            <div class="c-asof" id="c-asof">As of —</div>
+            <div class="ratio">
+              <span class="num" id="c-submitted">0</span><span class="den" id="c-total-den"> / 0</span>
+            </div>
+            <div class="sub">people submitted</div>
+            <div class="c-progress" aria-hidden="true"><div class="fill" id="c-progress-fill"></div></div>
+          </div>
+
+          <div class="c-columns" aria-hidden="false">
+            <div class="c-col missing">
+              <h3 id="c-missing-title">Missing (0)</h3>
+              <div id="c-missing-list" class="c-col-list"></div>
+            </div>
+            <div class="c-col incomplete">
+              <h3 id="c-incomplete-title">Incomplete (0)</h3>
+              <div id="c-incomplete-list" class="c-col-list"></div>
+            </div>
+          </div>
+
+          <div class="c-footer">
+            <p class="note">
+              <span id="c-footer-note">Everyone else is submitted.</span>
+              <button type="button" class="show-team" id="c-to-b">Show full team →</button>
+            </p>
+            <div class="c-actions">
+              <button type="button" class="btn primary" id="c-followup">Follow up</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manager Screen B — Density dashboard (Warm Whisper) -->
+      <section id="manager-b-view" class="view manager-view screen active" aria-label="Dashboard">
+        <div class="loader-overlay" id="b-loader" aria-live="polite" aria-busy="true" hidden>
+          <div class="loader-card">
+            <div class="loader-spin" aria-hidden="true"></div>
+            <div class="loader-label">Loading team…</div>
+          </div>
+        </div>
+        <header class="app-header">
+          <div class="brand">
+            <img class="brand-logo" src="assets/centific-logo.png" alt="Centific" width="28" height="28" />
+            <div>
+              <h1>Roster Manager</h1>
+              <div class="tagline">Plan and manage your team roster and utilization.</div>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="Period">
+            <button type="button" data-mode="week" class="active" id="b-mode-week">Week</button>
+            <button type="button" data-mode="month" id="b-mode-month">Month</button>
+          </div>
+          <div class="week-nav">
+            <button type="button" class="chev-btn" id="b-prev" aria-label="Previous">‹</button>
+            <div class="label" id="b-date-label">—</div>
+            <button type="button" class="chev-btn" id="b-next" aria-label="Next">›</button>
+          </div>
+          <div class="spacer"></div>
+          <input class="search" id="b-search" type="search" placeholder="Search people…" autocomplete="off" />
+          <button type="button" class="btn ghost" id="b-edit-clients">Edit clients</button>
+          <button type="button" class="btn ghost" id="b-to-c">Needs attention</button>
+          <button type="button" class="btn ghost" id="b-view-browser">View in browser</button>
+          <button type="button" class="btn ghost" id="b-open-sheet">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3H3v10h10V10M9 3h4v4M7 9l6-6"/></svg>
+            Open sheet
+          </button>
+          <button type="button" class="btn primary" id="b-export">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 12h10"/></svg>
+            Export Excel
+          </button>
+        </header>
+
+        <div class="status-bar" id="b-status" aria-live="polite"></div>
+
+        <div class="body">
+          <div class="kpis-wrap">
+            <div class="kpis-meta"><span class="kpis-asof" id="kpis-asof">As of —</span></div>
+            <div class="kpis">
+            <div class="kpi sub" data-filter="submitted" id="kpi-submitted" role="button" tabindex="0">
+              <div class="label">Submitted</div>
+              <div class="value" id="kpi-submitted-val">—</div>
+              <div class="hint" id="kpi-submitted-hint">of team</div>
+            </div>
+            <div class="kpi inc" data-filter="incomplete" id="kpi-incomplete" role="button" tabindex="0">
+              <div class="label">Incomplete</div>
+              <div class="value" id="kpi-incomplete-val">—</div>
+              <div class="hint">reported under 40</div>
+            </div>
+            <div class="kpi mis" data-filter="missing" id="kpi-missing" role="button" tabindex="0">
+              <div class="label">Missing</div>
+              <div class="value" id="kpi-missing-val">—</div>
+              <div class="hint">no entry yet</div>
+            </div>
+            <div class="kpi util" id="kpi-util">
+              <div class="ring util-accent band-gold" id="team-ring" style="--pct:0">
+                <span class="pct" id="team-ring-pct">0%</span>
+              </div>
+              <div class="meta">
+                <div class="label">Utilization</div>
+                <div class="big band-cyan" id="team-util-big">0%</div>
+                <div class="hint">of 40h by WW capacity</div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="section-head">
+            <h2>By project</h2>
+          </div>
+          <div class="projects" id="project-tiles"></div>
+
+          <div class="section-head" id="people-section">
+            <h2>People</h2>
+          </div>
+          <div class="filters" id="status-chips">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip sub" data-filter="submitted">Submitted</button>
+            <button type="button" class="chip inc" data-filter="incomplete">Incomplete</button>
+            <button type="button" class="chip mis" data-filter="missing">Missing</button>
+          </div>
+          <div class="table-wrap">
+            <div class="table-scroll">
+            <table class="people">
+              <thead>
+                <tr>
+                  <th style="width:36%">Name</th>
+                  <th>Total</th>
+                  <th style="width:160px">Util%</th>
+                  <th>Status</th>
+                  <th style="width:72px"></th>
+                </tr>
+              </thead>
+              <tbody id="people-body"></tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <!-- MetaData / Client table editor -->
+      <section id="manager-meta-view" class="view manager-view screen meta-editor" aria-label="Edit clients" hidden>
+        <header class="app-header">
+          <div class="brand">
+            <img class="brand-logo" src="assets/centific-logo.png" alt="Centific" width="28" height="28" />
+            <div>
+              <h1>Edit clients</h1>
+              <div class="tagline">MetaData · Active / Closed drives By Project tiles</div>
+            </div>
+          </div>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" id="meta-add-row">Add row</button>
+          <button type="button" class="btn ghost" id="meta-cancel">Back</button>
+          <button type="button" class="btn primary" id="meta-save">Save to sheet</button>
+        </header>
+        <div class="status-bar" id="meta-status" aria-live="polite"></div>
+        <div class="meta-editor-body">
+          <p class="meta-help">Edits write to the <strong>MetaData</strong> tab. Active client codes become By Project tiles; Closed stay in the catalog for IC but not on Manager tiles.</p>
+          <div class="meta-table-wrap">
+            <table class="meta-table" id="meta-table">
+              <thead>
+                <tr>
+                  <th>Client name</th>
+                  <th>Client code</th>
+                  <th>Project code</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="meta-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- External scripts only. MV3 extension pages block inline script, which left this page blank of team hours. -->
+    <!-- demo-mode.js does nothing unless the URL has ?demo=1 -->
+    <script src="demo-mode.js"></script>
+    <script src="config.js"></script>
+    <script src="week.js"></script>
+    <script src="manager-load-policy.js"></script>
+    <script src="manager-data.js"></script>
+    <script src="manager-popup.js"></script>
+    <script src="manager-app.js"></script>
+    <script src="demo-wrap.js"></script>
+  </body>
+</html>

@@ -168,9 +168,9 @@ function scopedTotalCapacityHours({
     for (const [k, url] of Object.entries(CLIENT_LOGO_MAP)) {
       if (k.toLowerCase() === lower) return url;
     }
-    // OpenAI Oslo aliases after exact matches so Augmodo/Verdi/etc. stay put.
+    // demo build
     if (lower.includes("openai") || lower === "oslo" || lower.startsWith("oslo")) {
-      return CLIENT_LOGO_MAP["OpenAI - Oslo"];
+      return "";
     }
     return null;
   }
@@ -337,7 +337,7 @@ function scopedTotalCapacityHours({
    * Map a project row → active Internal Client Code tile (or Other).
    * Order:
    *   0) explicit Roster client (col F) when present — wins over MetaData C→B
-   *      (Admin/Internal Work/Training are often under Verdi/Ocean/etc. on Roster)
+   *      (demo build)
    *   1) exact/CI MetaData project→client
    *   2) fuzzy project keys
    *   3) client substring in project name
